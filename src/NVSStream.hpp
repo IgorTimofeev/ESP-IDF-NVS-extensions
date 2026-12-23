@@ -135,6 +135,11 @@ namespace YOBA {
 				writeStringT<char>(key, value);
 			}
 
+			bool hasKey(const char* key) const {
+				nvs_type_t nvsType;
+				return nvs_find_key(_handle, key, &nvsType) == ESP_OK;
+			}
+
 			size_t readBlobSize(const char* key) const {
 				size_t result = 0;
 				nvs_get_blob(_handle, key, nullptr, &result);
